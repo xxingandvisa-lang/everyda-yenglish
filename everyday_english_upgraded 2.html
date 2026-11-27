@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f6"><title>Everyday English · 日常英语</title>
+<style>
+:root{--green:#18794e;--green2:#e8f4ed;--ink:#17231c;--muted:#68756d;--line:#e2e8e3;--bg:#f7f9f7;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 14px;max-width:850px;margin:auto}h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:0 14px 40px}.tabs{display:flex;gap:8px;overflow:auto;padding:10px 0 14px}.tab,button,select{font:inherit}.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 14px;white-space:nowrap;color:var(--ink)}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px #16351b08}
+h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.course{border:1px solid var(--line);background:white;border-radius:13px;padding:13px;text-align:left;color:var(--ink)}.course.selected{border:2px solid var(--green);background:var(--green2);padding:12px}
+.phrase{font-size:30px;font-weight:700;text-align:center;line-height:1.3;margin:20px 0 8px}.translation{text-align:center;color:var(--green);font-size:19px;margin:8px 0 18px}.hint{text-align:center;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:12px;padding:12px 15px;background:var(--green);color:white;cursor:pointer}button.secondary{background:#eef2ef;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.progress{height:7px;background:#edf1ed;border-radius:9px;overflow:hidden;margin:10px 0 16px}.bar{height:100%;background:var(--green);width:0}
+input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:17px;margin:10px 0}select{padding:10px;border:1px solid var(--line);border-radius:10px;background:white;max-width:100%}
+.feedback{padding:12px;border-radius:12px;background:#f1f5f2;margin-top:10px;line-height:1.5}.good{color:var(--green)}.bad{color:var(--red)}
+.list{display:grid;gap:8px}.item{padding:12px;border:1px solid var(--line);border-radius:12px}.item strong{display:block}.small{font-size:13px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);line-height:1.6;padding:4px 4px 20px}
+@media(min-width:650px){.phrase{font-size:38px}.panel{padding:22px}}
+</style></head>
+<body>
+<header><h1>Everyday English</h1><p>从实用短语开始 · 自然美式英语 · 每天进步一点</p></header>
+<main>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-tab="learn">课程学习</button><button class="tab" data-tab="dictation">拼写默写</button><button class="tab" data-tab="speak">发音练习</button><button class="tab" data-tab="dialogue">情景对话</button><button class="tab" data-tab="plan">每日计划</button><button class="tab" data-tab="review">错题与进度</button>
+</nav>
+<section id="app"></section>
+<footer>发音播放使用设备/浏览器提供的英语语音；优先选择 en-US。发音练习通过语音识别转写并比较目标句，属于辅助练习，不等同于专业音素级口音评分。情景对话为内置分支练习，不是联网AI自由聊天。学习进度保存在当前浏览器本地；清理浏览器数据可能导致记录丢失。麦克风功能需要浏览器支持并允许麦克风权限；建议使用最新版 Safari 或 Chrome，并在安全网页环境中打开。</footer>
+</main>
+<script>
+const courses=[
+{name:"日常问候",desc:"打招呼、自我介绍、告别",phrases:[
+["Good morning.","早上好。","早晨见面时使用"],["How are you?","你好吗？","询问近况"],["Nice to meet you.","很高兴认识你。","第一次见面时使用"],["How are you doing?","你最近怎么样？","自然口语问候"],["Long time no see.","好久不见。","遇到老朋友时使用"],["I'm doing well, thanks.","我很好，谢谢。","回答近况"],["See you later.","待会儿见。","日常告别"],["Have a nice day!","祝你今天愉快！","友好告别"],["What's your name?","你叫什么名字？","初次认识"],["My name is...","我叫……","介绍自己"]]},
+{name:"日常交流",desc:"生活中常用表达",phrases:[
+["What are you doing?","你在做什么？","询问对方正在做的事"],["I'm not sure.","我不太确定。","表达不确定"],["I understand.","我明白了。","表示理解"],["Could you help me?","你能帮帮我吗？","礼貌求助"],["Just a moment.","稍等一下。","请对方稍候"],["That sounds good.","听起来不错。","表示赞同"],["I don't know.","我不知道。","表达不知道"],["What do you mean?","你是什么意思？","请求解释"],["No problem.","没问题。","回应感谢或请求"],["Let me think about it.","让我想一想。","需要考虑时"]]},
+{name:"购物交流",desc:"买东西、询价、付款",phrases:[
+["How much is this?","这个多少钱？","询问价格"],["I'd like to buy this.","我想买这个。","表达购买意愿"],["Do you have another size?","你们有其他尺码吗？","询问尺码"],["Can I pay by card?","我可以刷卡吗？","询问支付方式"],["It's too expensive.","太贵了。","表达价格顾虑"],["I'll take it.","我要这个。","决定购买"],["Can I try it on?","我可以试穿吗？","试衣时使用"]]},
+{name:"餐厅点餐",desc:"点餐、饮食、结账",phrases:[
+["Can I see the menu?","可以给我看看菜单吗？","索要菜单"],["I'd like a glass of water.","我想要一杯水。","点饮料"],["What do you recommend?","你有什么推荐？","询问推荐"],["Can I have the bill?","可以结账吗？","请求结账"],["I'm ready to order.","我准备好点餐了。","开始点餐"],["Could I get this to go?","这个可以打包吗？","要求打包"]]},
+{name:"工作交流",desc:"求职、工作、同事交流",phrases:[
+["I'm looking for a job.","我正在找工作。","表达求职意愿"],["I have work experience.","我有工作经验。","介绍经历"],["I'm willing to learn.","我愿意学习。","表达学习意愿"],["When can I start?","我什么时候可以开始？","询问入职时间"],["I can work overtime.","我可以加班。","说明工作安排"],["Could you show me how?","你能示范给我看吗？","请求指导"]]},
+{name:"出国生活",desc:"交通、问路、住宿",phrases:[
+["Where is the nearest station?","最近的车站在哪里？","询问交通"],["I need some help.","我需要一些帮助。","请求帮助"],["Where can I get a taxi?","在哪里可以打出租车？","寻找出租车"],["I'd like to check in.","我想办理入住。","酒店入住"],["Could you speak slowly?","你能说慢一点吗？","请求放慢语速"],["I don't understand.","我听不懂。","表达没听懂"]]},
+{name:"求职面试",desc:"介绍自己、经验与工作安排",phrases:[
+["I'm here for the interview.","我是来参加面试的。","到达面试地点时使用"],["Could you tell me about the job?","你能介绍一下这份工作吗？","了解岗位内容"],["I have a welder's certificate.","我有焊工证。","介绍证书；实际使用时需说明证书类型"],["I am a hard worker.","我工作认真、能吃苦。","介绍工作态度"],["I can start immediately.","我可以马上开始工作。","说明到岗时间"],["What are the working hours?","工作时间是怎样的？","询问工时"],["How much is the hourly pay?","时薪是多少？","询问工资"]]},
+{name:"工厂与同事",desc:"安全、工具、沟通与协作",phrases:[
+["Where is the safety equipment?","安全装备在哪里？","询问防护用品"],["Please show me how to do this.","请示范一下这个怎么做。","请求工作指导"],["I have finished this task.","我已经完成这项任务。","汇报工作"],["The machine isn't working.","机器不能正常工作。","报告设备问题"],["Is this safe?","这样安全吗？","确认安全"],["I need a break.","我需要休息一下。","提出休息需求"],["Could you check my work?","你能检查一下我的工作吗？","请求检查"]]}
+];
+let tab="learn",ci=0,pi=0,showMeaning=true,answer="",checked=false,recognition=null,lastTranscript="";
+let dialogueScenario="shop",dialogueStep=0,planChecks=JSON.parse(localStorage.getItem("ee_plan")||"{}");
+let stats=JSON.parse(localStorage.getItem("ee_stats")||'{"done":0,"wrong":[],"learned":[]}');
+const app=document.getElementById("app");
+const phrase=()=>courses[ci].phrases[pi];
+function save(){localStorage.setItem("ee_stats",JSON.stringify(stats))}
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9']/g,"").trim()}
+function speak(text){if(!("speechSynthesis" in window)){alert("当前浏览器不支持语音播放。");return}
+speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.91;u.pitch=1;
+let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase()==="en-us"&&/samantha|ava|allison|siri|google us english/i.test(x.name))||voices.find(x=>x.lang.toLowerCase()==="en-us");if(v)u.voice=v;speechSynthesis.speak(u)}
+function render(){
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+if(tab==="learn")renderLearn();if(tab==="dictation")renderDictation();if(tab==="speak")renderSpeak();if(tab==="dialogue")renderDialogue();if(tab==="plan")renderPlan();if(tab==="review")renderReview();
+}
+function courseButtons(){return `<div class="grid">${courses.map((c,i)=>`<button class="course ${ci===i?'selected':''}" data-course="${i}"><strong>${c.name}</strong><div class="small">${c.desc}</div><div class="small">${c.phrases.length} 个短语</div></button>`).join("")}</div>`}
+function renderLearn(){let p=phrase();app.innerHTML=`<div class="panel"><h2>选择课程</h2>${courseButtons()}</div><div class="panel"><div class="row"><h2>${courses[ci].name}</h2><span class="small">第 ${pi+1} / ${courses[ci].phrases.length} 个</span></div><div class="progress"><div class="bar" style="width:${(pi+1)/courses[ci].phrases.length*100}%"></div></div><div class="phrase">${p[0]}</div>${showMeaning?`<div class="translation">${p[1]}</div><div class="hint">${p[2]}</div>`:`<div class="translation">中文释义已隐藏</div>`}<div class="actions"><button id="play">🔊 播放美式发音</button><button class="secondary" id="meaning">${showMeaning?"隐藏中文":"显示中文"}</button><button class="secondary" id="mark">✓ 标记已掌握</button></div><div class="actions"><button class="secondary" id="prev" ${pi===0?"disabled":""}>上一个</button><button id="next">下一个短语 →</button></div><p class="small">建议：先听完整句子的自然节奏，再模仿整句，不要逐个字母或单词拆开读。</p></div>`;
+app.querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>{ci=+b.dataset.course;pi=0;showMeaning=true;render()});
+document.getElementById("play").onclick=()=>speak(p[0]);document.getElementById("meaning").onclick=()=>{showMeaning=!showMeaning;render()};
+document.getElementById("mark").onclick=()=>{let key=p[0];if(!stats.learned.includes(key))stats.learned.push(key);save();alert("已记录到学习进度。");};
+document.getElementById("prev").onclick=()=>{pi=Math.max(0,pi-1);render()};document.getElementById("next").onclick=()=>{pi=(pi+1)%courses[ci].phrases.length;render()};
+}
+function renderDictation(){let p=phrase();app.innerHTML=`<div class="panel"><h2>拼写默写</h2><p class="muted">先看中文，试着写出完整英语短语。也可以播放英文后再默写。</p><div class="translation">${p[1]}</div><div class="actions"><button class="secondary" id="hear">🔊 听英文</button><button class="secondary" id="hint">显示提示</button></div><input id="answer" placeholder="输入完整英语短语" autocomplete="off"><div class="actions"><button id="check">检查答案</button><button class="secondary" id="clear">清空</button></div><div id="feedback"></div><div class="actions"><button class="secondary" id="prev" ${pi===0?"disabled":""}>上一题</button><button id="next">下一题 →</button></div></div>`;
+document.getElementById("hear").onclick=()=>speak(p[0]);document.getElementById("hint").onclick=()=>alert("提示："+p[0].replace(/[a-z]/gi,"_"));
+document.getElementById("clear").onclick=()=>{document.getElementById("answer").value="";document.getElementById("feedback").innerHTML=""};
+document.getElementById("check").onclick=()=>{let val=document.getElementById("answer").value;if(!val.trim())return;let ok=norm(val)===norm(p[0]);let fb=document.getElementById("feedback");if(ok){fb.innerHTML='<div class="feedback good">✓ 正确！这句短语拼写正确。</div>';stats.done++;}else{fb.innerHTML=`<div class="feedback bad">还不正确。参考答案：<strong>${p[0]}</strong></div>`;if(!stats.wrong.includes(p[0]))stats.wrong.push(p[0]);}save()};
+document.getElementById("prev").onclick=()=>{pi=Math.max(0,pi-1);render()};document.getElementById("next").onclick=()=>{pi=(pi+1)%courses[ci].phrases.length;render()};
+}
+function renderSpeak(){let p=phrase();app.innerHTML=`<div class="panel"><h2>发音练习</h2><p class="muted">先听自然美式示范，再跟读；熟悉后可以不听示范，独立朗读。</p><div class="phrase">${p[0]}</div><div class="translation">${p[1]}</div><div class="actions"><button id="listen">🔊 听示范</button><button class="secondary" id="record">🎙️ 开始跟读</button></div><div id="speechresult" class="feedback">语音识别结果会显示在这里。</div><div class="actions"><button class="secondary" id="independent">独立朗读</button></div><p class="small">评分说明：当前根据识别文本与目标短语的匹配程度给出练习反馈，不是声学或音素级发音评分。识别结果也可能受口音、环境噪声和设备影响。</p></div>`;
+document.getElementById("listen").onclick=()=>speak(p[0]);document.getElementById("record").onclick=()=>startRecognition(p[0]);document.getElementById("independent").onclick=()=>startRecognition(p[0]);
+}
+function startRecognition(target){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById("speechresult").textContent="当前浏览器没有提供语音识别接口。可以先使用发音播放和拼写练习。";return}
+try{recognition=new SR();recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;let box=document.getElementById("speechresult");box.textContent="正在聆听，请自然地说出整句话……";recognition.onresult=e=>{lastTranscript=e.results[0][0].transcript;let ok=norm(lastTranscript)===norm(target);box.innerHTML=`识别结果：<strong>${lastTranscript}</strong><br>${ok?'<span class="good">✓ 识别内容与目标一致，表达清楚！</span>':'<span class="bad">与目标句有差异。再听一遍示范，放慢一点练习。</span>'}<br><span class="small">这只是语音转写匹配，不代表专业发音分数。</span>`};recognition.onerror=e=>box.textContent="语音识别未成功："+e.error+"。请检查麦克风权限或稍后重试。";recognition.onend=()=>{};recognition.start()}catch(e){document.getElementById("speechresult").textContent="无法启动麦克风。请检查浏览器权限。"}}
+
+const dialogues={
+ shop:{title:"在商店买东西",turns:[
+  {other:"Hello! Can I help you?",zh:"你好！需要帮忙吗？",choices:[["Yes, I'm looking for a jacket.","是的，我想买一件夹克。"],["No, thank you. I'm just looking.","不用，谢谢。我只是看看。"]],reply:"Sure. What size do you need?"},
+  {other:"What size do you need?",zh:"你需要什么尺码？",choices:[["I need a medium.","我需要中码。"],["Do you have a large?","你们有大码吗？"]],reply:"Here you are. Would you like to try it on?"},
+  {other:"Would you like to try it on?",zh:"你想试穿一下吗？",choices:[["Yes, where is the fitting room?","好的，试衣间在哪里？"],["No, thanks. I'll take it.","不用了，谢谢。我就买这件。"]],reply:"Great. The fitting room is over there."},
+  {other:"How would you like to pay?",zh:"你想怎么付款？",choices:[["Can I pay by card?","我可以刷卡吗？"],["I'll pay in cash.","我付现金。"]],reply:"Thank you. Have a great day!"}
+ ]},
+ restaurant:{title:"在餐厅点餐",turns:[
+  {other:"Welcome! How many people?",zh:"欢迎光临！几位？",choices:[["Just one, please.","一位，谢谢。"],["A table for two, please.","两位，谢谢。"]],reply:"Of course. Please follow me."},
+  {other:"Are you ready to order?",zh:"你准备好点餐了吗？",choices:[["Yes. I'd like a chicken sandwich.","是的，我想要一份鸡肉三明治。"],["Not yet. Could I have a minute?","还没有，可以再给我一分钟吗？"]],reply:"Sure. Would you like something to drink?"},
+  {other:"Would you like something to drink?",zh:"你想喝点什么？",choices:[["A glass of water, please.","请给我一杯水。"],["I'd like a coffee.","我想要一杯咖啡。"]],reply:"No problem. Anything else?"},
+  {other:"Anything else?",zh:"还需要别的吗？",choices:[["That's all, thank you.","就这些，谢谢。"],["Could I see the dessert menu?","我可以看看甜点菜单吗？"]],reply:"Thank you. Enjoy your meal!"}
+ ]},
+ job:{title:"工作面试",turns:[
+  {other:"Hello. Please introduce yourself.",zh:"你好，请介绍一下你自己。",choices:[["Hello. My name is ____. I'm from China.","你好，我叫____，来自中国。"],["I'm a hard worker and I'm willing to learn.","我工作认真，而且愿意学习。"]],reply:"Thank you. Do you have any work experience?"},
+  {other:"Do you have any work experience?",zh:"你有工作经验吗？",choices:[["Yes, I have experience in this kind of work.","有，我有这类工作的经验。"],["I'm new to this job, but I'm willing to learn.","我刚接触这份工作，但我愿意学习。"]],reply:"I see. What kind of work can you do?"},
+  {other:"What kind of work can you do?",zh:"你能做哪类工作？",choices:[["I can do physical work and work as part of a team.","我能做体力工作，也能团队协作。"],["I have a welder's certificate.","我有焊工证。"]],reply:"When can you start?"},
+  {other:"When can you start?",zh:"你什么时候可以开始？",choices:[["I can start immediately.","我可以马上开始。"],["I can start next week.","我下周可以开始。"]],reply:"Thank you. We'll be in touch."}
+ ]}
+};
+function renderDialogue(){
+ const d=dialogues[dialogueScenario],t=d.turns[dialogueStep];
+ app.innerHTML=`<div class="panel"><h2>情景对话 · ${d.title}</h2><p class="muted">先看懂对方的话，再选择你要说的英文。点击英文可以听发音。</p>
+ <div class="item"><strong>对方 / Other person</strong><div class="phrase" style="font-size:23px;text-align:left">${t.other}</div><div class="translation" style="text-align:left;font-size:16px">${t.zh}</div><button class="secondary" id="dialogueHear">🔊 听对方说</button></div>
+ <h2 style="margin-top:18px">你 / You：选择回答</h2><div class="list">${t.choices.map((c,i)=>`<button class="course" data-choice="${i}" style="text-align:left;color:var(--ink);background:#fff"><strong>${c[0]}</strong><span class="small">${c[1]}</span></button>`).join("")}</div>
+ <div id="dialogueFeedback" class="feedback" style="display:none"></div>
+ <div class="actions"><button class="secondary" id="dialoguePrev" ${dialogueStep===0?"disabled":""}>上一步</button><button id="dialogueNext" disabled>${dialogueStep===d.turns.length-1?"重新练习":"继续对话 →"}</button></div>
+ <p class="small">提示：这是内置情景对话练习，不是联网AI自由聊天。你可以反复听示范并练习回答。</p></div>
+ <div class="panel"><h2>切换场景</h2><div class="actions"><button class="secondary" data-scenario="shop">购物</button><button class="secondary" data-scenario="restaurant">餐厅</button><button class="secondary" data-scenario="job">工作面试</button></div></div>`;
+ document.getElementById("dialogueHear").onclick=()=>speak(t.other);
+ app.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{let c=t.choices[+b.dataset.choice];let fb=document.getElementById("dialogueFeedback");fb.style.display="block";fb.innerHTML=`<strong>你的回答：</strong> ${c[0]}<br><span class="small">${c[1]}</span><hr><strong>对方可能接着说：</strong> ${t.reply}<br><button class="secondary" id="answerHear" style="margin-top:8px">🔊 听回答</button>`;document.getElementById("answerHear").onclick=()=>speak(c[0]);document.getElementById("dialogueNext").disabled=false;});
+ document.getElementById("dialoguePrev").onclick=()=>{dialogueStep=Math.max(0,dialogueStep-1);render()};
+ document.getElementById("dialogueNext").onclick=()=>{if(dialogueStep===d.turns.length-1)dialogueStep=0;else dialogueStep++;render()};
+ app.querySelectorAll("[data-scenario]").forEach(b=>b.onclick=()=>{dialogueScenario=b.dataset.scenario;dialogueStep=0;render()});
+}
+function renderPlan(){
+ const tasks=[["listen","听英语示范 5 分钟","选择今天的短语，反复听自然发音。"],["learn","学习新短语 10 分钟","学习 5–8 个短语，理解意思和使用场景。"],["speak","跟读练习 10 分钟","每句听两遍，再自己朗读几遍。"],["review","复习与默写 5 分钟","遮住英文，根据中文回忆并拼写。"]];
+ let done=tasks.filter(x=>planChecks[x[0]]).length;
+ app.innerHTML=`<div class="panel"><div class="row"><h2>每日 30 分钟计划</h2><strong>${done}/4 完成</strong></div><div class="progress"><div class="bar" style="width:${done/4*100}%"></div></div><p class="muted">按顺序完成即可。勾选状态会保存在当前设备浏览器中。</p>${tasks.map(x=>`<div class="item" style="margin:9px 0"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-plan="${x[0]}" ${planChecks[x[0]]?"checked":""} style="width:auto;margin:3px 0"><span><strong>${x[1]}</strong><span class="small">${x[2]}</span></span></label></div>`).join("")}<div class="actions"><button id="resetPlan" class="secondary">重置今日计划</button><button id="goLearn">开始课程学习</button></div></div><div class="panel"><h2>学习建议</h2><p>不要只记住中文意思。重点是听懂、开口说，并能在真实场景中使用。每天少量练习，比一次背很多更容易坚持。</p></div>`;
+ app.querySelectorAll("[data-plan]").forEach(el=>el.onchange=()=>{planChecks[el.dataset.plan]=el.checked;localStorage.setItem("ee_plan",JSON.stringify(planChecks));renderPlan()});
+ document.getElementById("resetPlan").onclick=()=>{planChecks={};localStorage.setItem("ee_plan","{}");renderPlan()};
+ document.getElementById("goLearn").onclick=()=>{tab="learn";render()};
+}
+
+function renderReview(){app.innerHTML=`<div class="panel"><h2>学习进度</h2><div class="grid"><div class="item"><strong>${stats.learned.length}</strong><span class="small">已掌握短语</span></div><div class="item"><strong>${stats.done}</strong><span class="small">默写答对次数</span></div><div class="item"><strong>${stats.wrong.length}</strong><span class="small">错题数量</span></div></div></div><div class="panel"><div class="row"><h2>错题本</h2><button class="secondary" id="reset">清空错题</button></div>${stats.wrong.length?`<div class="list">${stats.wrong.map(w=>{let item=courses.flatMap(c=>c.phrases).find(x=>x[0]===w);return `<div class="item"><strong>${w}</strong><span class="small">${item?item[1]:""}</span><button class="secondary" data-review="${w}" style="margin-top:8px">播放发音</button></div>`}).join("")}</div>`:'<p class="muted">还没有错题。完成默写后，答错的短语会自动收集在这里。</p>'}</div><div class="panel"><h2>已掌握短语</h2>${stats.learned.length?stats.learned.map(x=>`<div class="item">${x}</div>`).join(""):'<p class="muted">在课程卡片中点击“标记已掌握”即可记录。</p>'}</div>`;
+app.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>speak(b.dataset.review));document.getElementById("reset").onclick=()=>{if(confirm("确定清空错题本吗？")){stats.wrong=[];save();render()}};
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});render();
+</script></body></html>
